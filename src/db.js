@@ -1,8 +1,12 @@
 var admin = require("firebase-admin");
+
+var serviceAccount = require("./passengersvkminiapp-firebase-adminsdk-au0zs-925cb6f26b.json");
+
 admin.initializeApp({
-  credential: admin.credential.applicationDefault(),
-  databaseURL: "https://PassengersVKMiniApp.firebaseio.com",
+  credential: admin.credential.cert(serviceAccount),
+  databaseURL: "https://passengersvkminiapp.firebaseio.com"
 });
-var db = admin.database();
+
+var db = admin.firestore();
 
 module.exports = db;
